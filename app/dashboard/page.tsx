@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -16,7 +16,7 @@ declare global {
     }
 }
 
-export default function DashboardPage() {
+function DashboardContent() {
     const [user, setUser] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [upgrading, setUpgrading] = useState<string | null>(null);
@@ -534,5 +534,19 @@ export default function DashboardPage() {
 
             </div>
         </div>
+    );
+}
+
+export default function DashboardPage() {
+    return (
+        <Suspense
+            fallback={
+                <div className="flex h-screen items-center justify-center bg-black text-white">
+                    <Loader2 className="h-8 w-8 animate-spin text-green-400" />
+                </div>
+            }
+        >
+            <DashboardContent />
+        </Suspense>
     );
 }
