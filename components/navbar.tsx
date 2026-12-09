@@ -33,10 +33,14 @@ export default function Navbar() {
     return (
         <>
             <motion.header
+                initial={false}
+                animate={{
+                    opacity: scrolled ? 1 : 0,
+                    y: scrolled ? 0 : -16,
+                }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                style={{ pointerEvents: scrolled ? 'auto' : 'none' }}
                 className="fixed top-0 left-0 right-0 z-50 px-4 pt-4"
-                initial={{ opacity: 0, y: -16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
             >
                 <nav
                     className="max-w-5xl mx-auto flex items-center justify-between px-7 py-3 rounded-full transition-all duration-300"

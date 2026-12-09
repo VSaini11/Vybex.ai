@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
 import Navbar from '@/components/navbar'
+import VyanaShowcaseHero from '@/components/vyana-showcase-hero'
 import HeroSection from '@/components/hero-section'
 import VyanaChatUI from '@/components/vyana-chat-ui'
 import VideoShowcase from '@/components/video-showcase'
@@ -45,25 +46,33 @@ export default function Home() {
         /* Landing page */
         <main className="bg-background text-foreground relative">
           <Navbar />
-          <div className="fixed top-20 right-4 sm:right-8 z-40">
+          <div className="fixed top-[34px] right-3 sm:right-6 z-50">
             <button
               type="button"
               onClick={() => setVibeCoding(true)}
-              className="group relative inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-medium tracking-wide bg-zinc-950/80 backdrop-blur-xl border border-white/10 text-zinc-200 shadow-[0_8px_30px_rgb(0,0,0,0.45)] hover:border-emerald-400/50 hover:text-white transition-all duration-300"
+              className="group relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wide bg-zinc-950/80 backdrop-blur-xl border border-white/10 text-zinc-200 shadow-[0_4px_20px_rgb(0,0,0,0.4)] hover:border-emerald-400/50 hover:text-white transition-all duration-300"
             >
-              <span className="relative flex h-2 w-2">
+              <span className="relative flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
               </span>
               <span className="bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent font-semibold">
                 Vibe Coding
               </span>
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/5 border border-white/10 text-zinc-400 group-hover:text-emerald-300 group-hover:border-emerald-400/30 transition-colors">
+              <span className="px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-white/5 border border-white/10 text-zinc-400 group-hover:text-emerald-300 group-hover:border-emerald-400/30 transition-colors">
                 OFF
               </span>
             </button>
           </div>
-          <HeroSection onGenerate={generate} />
+          <VyanaShowcaseHero
+            onStartBuilding={() => {
+              document.getElementById('builder-hero')?.scrollIntoView({ behavior: 'smooth' })
+            }}
+            onOpenVibeCoding={() => setVibeCoding(true)}
+          />
+          <div id="builder-hero">
+            <HeroSection onGenerate={generate} />
+          </div>
           <VideoShowcase />
           <DemoPreview />
           <PricingSection />
